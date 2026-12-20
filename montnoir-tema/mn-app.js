@@ -377,13 +377,19 @@ function wire(){
  const of=$('#openF'); if(of) of.onclick=()=>openD('#filtD');
  // newsletter: nesta prévia não envia nada
  const nf=$('#newsF');
- if(nf) nf.onsubmit=e=>{e.preventDefault();const m=$('#nMsg'),em=$('#nEmail').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Digite um e-mail válido.';return}
-  if(!$('#nOk').checked){m.textContent='Marque o consentimento para continuar.';return}
-  if(THEME){const f=document.getElementById('mnNews');f.querySelector('[name="contact[email]"]').value=em;try{sessionStorage.setItem('mn-posted','news')}catch(e){}(f.requestSubmit?f.requestSubmit():f.submit());return}
-  m.textContent='Prévia: nada foi enviado. No site final este e-mail entra na lista de clientes da Shopify, com o consentimento registrado.';nf.reset()};
+ adopt(nf,'mnNews');
+ if(nf) nf.onsubmit=e=>{const m=$('#nMsg'),em=$('#nEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){e.preventDefault();m.textContent='Digite um e-mail válido.';return}
+  if(!$('#nOk').checked){e.preventDefault();m.textContent='Marque o consentimento para continuar.';return}
+  if(THEME){nf.querySelector('[name="contact[email]"]').value=em;try{sessionStorage.setItem('mn-posted','news')}catch(e){}return}
+  e.preventDefault();m.textContent='Prévia: nada foi enviado. No site final este e-mail entra na lista de clientes da Shopify, com o consentimento registrado.';nf.reset()};
 }
 
+// no tema, o próprio formulário visível vira o formulário da Shopify (copia action e campos ocultos),
+// para o envio passar pela verificação anti-spam (CAPTCHA) da Shopify como num tema comum
+function adopt(vis,srcId){const src=document.getElementById(srcId);if(!THEME||!vis||!src||vis.dataset.adopted)return;
+ src.querySelectorAll('input').forEach(i=>{const c=i.cloneNode(true);c.type='hidden';vis.appendChild(c)});
+ vis.setAttribute('action',src.getAttribute('action')||'/contact');vis.setAttribute('method','post');vis.setAttribute('accept-charset','UTF-8');vis.dataset.adopted='1'}
 /* ---------- conta e cupom (prévia) ---------- */
 // prévia: guarda o cadastro de demonstração no navegador. No tema: nenhum dado pessoal fica no navegador; só conta como membro
 // quem a Shopify confirmou (cliente logado com a tag clube, ou volta do formulário com customer_posted=true)
@@ -393,19 +399,20 @@ function accUI(){const n=$('#accN');n.textContent=user?user.name.trim()[0].toUpp
 function openSign(){const ok=!!user;$('#signF').hidden=ok;$('#signOk').hidden=!ok;if(ok){$('#okName').textContent=user.name.split(' ')[0]}$('#signD').showModal()}
 const phoneFmt=v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.length<3?d:d.length<8?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`};
 $('#sPhone').addEventListener('input',e=>{e.target.value=phoneFmt(e.target.value)});
-$('#signF').onsubmit=e=>{e.preventDefault();const err=$('#sErr');
+adopt($('#signF'),'mnClub');
+$('#signF').onsubmit=e=>{const err=$('#sErr'),fail=t=>{e.preventDefault();err.textContent=t};
  const name=$('#sName').value.trim(),email=$('#sEmail').value.trim(),ph=$('#sPhone').value.replace(/\D/g,'');
- if(name.length<2)return err.textContent='Digite seu nome.';
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err.textContent='Digite um e-mail válido.';
- if(!/^\d{2}9\d{8}$/.test(ph))return err.textContent='Digite um WhatsApp com DDD, ex.: (73) 99999-9999.';
- if(!$('#sOkEmail').checked&&!$('#sOkWa').checked)return err.textContent='Escolha pelo menos um canal para receber o cupom.';
+ if(name.length<2)return fail('Digite seu nome.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return fail('Digite um e-mail válido.');
+ if(!/^\d{2}9\d{8}$/.test(ph))return fail('Digite um WhatsApp com DDD, ex.: (73) 99999-9999.');
+ if(!$('#sOkEmail').checked&&!$('#sOkWa').checked)return fail('Escolha pelo menos um canal para receber o cupom.');
  err.textContent='';user={name,email,phone:'+55'+ph,okEmail:$('#sOkEmail').checked,okWa:$('#sOkWa').checked,at:new Date().toISOString()};
- if(THEME){const f=document.getElementById('mnClub'),set=(n,v)=>{f.querySelector(`[name="${n}"]`).value=v};
+ if(THEME){const f=e.target,set=(n,v)=>{f.querySelector(`[name="${n}"]`).value=v};
   set('contact[email]',email);set('contact[first_name]',name);set('contact[phone]',user.phone);
   set('contact[tags]',['clube',user.okEmail?'aceita-email':'',user.okWa?'aceita-whatsapp':''].filter(Boolean).join(','));
   set('contact[accepts_marketing]',user.okEmail?'true':'false');
-  try{sessionStorage.setItem('mn-posted','club');sessionStorage.setItem('mn-pending',name.split(' ')[0])}catch(e){}user=null;(f.requestSubmit?f.requestSubmit():f.submit());return}
- store.set('mn-user',user);accUI();$('#signF').hidden=true;$('#signOk').hidden=false;$('#okName').textContent=name.split(' ')[0];e.target.reset()};
+  try{sessionStorage.setItem('mn-posted','club');sessionStorage.setItem('mn-pending',name.split(' ')[0])}catch(e){}user=null;return}
+ e.preventDefault();store.set('mn-user',user);accUI();$('#signF').hidden=true;$('#signOk').hidden=false;$('#okName').textContent=name.split(' ')[0];e.target.reset()};
 $('#cupCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cupCode').textContent);$('#cupCopy').textContent='Copiado ✓'}catch(e){$('#cupCopy').textContent='Selecione e copie'}};
 $('#okGo').onclick=()=>$('#signD').close();
 document.querySelector('.sgx').onclick=()=>$('#signD').close();
