@@ -95,7 +95,7 @@ function home(){
  const HIMG = n => THEME ? ASSET+n+'.webp' : 'img/'+n+'.webp';
  const HB=['giorgio-armani','yves-saint-laurent','versace','carolina-herrera','dior','lancome','paco-rabanne','montblanc'];
  return `<section class="hero" aria-label="Destaque">
-  <picture class="hbg"><source media="(max-width:760px)" srcset="${HIMG('hero-mob')}"><img src="${HIMG('hero-desk')}" alt="Frascos de Sì Intense, Libre, Crystal Noir e MYSLF" width="2400" height="1100" fetchpriority="high"></picture>
+  <picture class="hbg"><source media="(max-width:1100px)" srcset="${HIMG('hero-mob')}"><img src="${HIMG('hero-desk')}" alt="Frascos de Sì Intense, Libre, Crystal Noir e MYSLF" width="2400" height="1100" fetchpriority="high"></picture>
   <div class="htx wrap"><span class="k">MontNoir Perfumaria</span>
    <h1>A assinatura que <em>fica no ar</em></h1>
    <p>Fragrâncias das grandes maisons, escolhidas para quem gosta de ser lembrado.</p>
