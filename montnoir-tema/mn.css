@@ -115,26 +115,32 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .more:hover{border-color:var(--ink);background:#fff}
 .more::after{content:'→';transition:transform var(--t)}.more:hover::after{transform:translateX(3px)}
 /* hero */
-.hero{position:relative;background:#0d0d0d;color:#fff}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr;min-height:min(560px,72vh)}
-.slide .tx{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:48px clamp(20px,6vw,88px) 112px}
-.slide .k{font-weight:400;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#d9b98a}
-.slide h1,.slide h2{color:#fff;font-size:clamp(42px,6vw,84px);line-height:.98;font-weight:500}
-.slide p{margin:0;font-size:17px;font-weight:300;color:#cfc9c1;max-width:420px}
-.slide .pic{background:radial-gradient(circle at 50% 45%,#fbf9f6 0,#efe9e2 70%);display:grid;place-items:center;overflow:hidden;margin:20px 20px 20px 0;border-radius:28px}
-.slide .pic img{width:min(92%,520px);mix-blend-mode:multiply;transform:scale(1.02);transition:transform 6s ease}
-.slide.vis .pic img{transform:scale(1.08)}
-.hctl{position:absolute;left:clamp(20px,6vw,88px);bottom:28px;display:flex;gap:10px;align-items:center}
-.hctl button{width:44px;height:44px;border:1px solid #3d3d3d;border-radius:50%;display:grid;place-items:center;color:#fff;transition:border-color var(--t),background var(--t)}
-.hctl button:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.dots{display:flex;gap:8px;margin-left:8px}
-.dots button{width:26px;height:44px;border:0;position:relative}
-.dots button::after{content:'';position:absolute;left:9px;right:9px;top:19px;height:6px;border-radius:3px;background:#4a4a4a;transition:all var(--t)}
-.dots button[aria-current]::after{background:#fff;left:0;right:0}
-.slide .tx .btn{min-height:52px;padding:0 32px}
-@media(max-width:760px){.slide{grid-template-columns:1fr;grid-template-rows:280px auto}.slide .pic{margin:12px 12px 0;border-radius:22px}.slide .tx{padding:32px 20px 88px}.slide .pic{order:-1}.hctl{left:20px;bottom:20px}}
+.hero{position:relative;background:#f3ede4;overflow:hidden;color:var(--ink)}
+.hbg{position:absolute;inset:0;display:block}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:78% 50%;animation:hzoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hzoom{from{transform:scale(1.04);opacity:.0}to{transform:none;opacity:1}}
+.htx{position:relative;min-height:clamp(460px,46vw,640px);display:flex;flex-direction:column;justify-content:center;gap:20px;padding-block:56px 120px}
+.htx>*{max-width:520px;animation:hup .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.htx h1{font-size:clamp(44px,5.6vw,80px);line-height:.98;font-weight:500;color:var(--ink);margin:0}
+.htx h1 em{color:var(--gold);font-style:italic}
+.htx .k{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+.htx .k::before{content:'';width:34px;height:1px;background:var(--gold)}
+.htx p{margin:0;font-size:17px;font-weight:300;color:#5a544c;max-width:400px}
+.hbt{display:flex;gap:12px;flex-wrap:wrap}.hbt .btn{min-height:52px;padding:0 30px}
+@keyframes hup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hbr{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(176,141,87,.22);background:rgba(243,237,228,.55);backdrop-filter:blur(6px)}
+.hbr ul{list-style:none;margin:0;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;overflow-x:auto;scrollbar-width:none}
+.hbr ul::-webkit-scrollbar{display:none}
+.hbr li{flex:none;display:flex}.hbr .lg{filter:grayscale(1) brightness(.35);opacity:.55;transition:opacity var(--t)}.hbr li:hover .lg{opacity:.9}
+@media(max-width:760px){
+ .hero{display:flex;flex-direction:column}
+ .hbg{position:relative;aspect-ratio:1200/846;order:-1}
+ .hbg img{object-position:50% 50%}
+ .htx{min-height:0;padding-block:8px 28px;gap:14px;text-align:left}
+ .htx h1{font-size:clamp(38px,11vw,52px)}
+ .hbr{position:relative;background:transparent}.hbr ul{justify-content:flex-start;gap:28px;padding:14px 0}
+}
+@media(prefers-reduced-motion:reduce){.hbg img,.htx>*{animation:none}}
 /* benefícios */
 .ben{background:var(--alt)}
 .ben ul{list-style:none;margin:0 auto;padding-block:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}

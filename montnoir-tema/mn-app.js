@@ -92,17 +92,15 @@ const minPrice = l => fmt(Math.min(...l.map(p=>cents(p.price))));
 function home(){
  const fem = P.filter(p=>p.gender==='Feminino'), mas = P.filter(p=>p.gender==='Masculino');
  const deals = P.filter(off).sort((a,b)=>off(b)-off(a));
- const slides = [
-  {k:'Ofertas', t:`Até ${MAXOFF}% off em <em>perfumes selecionados</em>`, p:'Preços especiais em Carolina Herrera, Lancôme, Dior, Armani e mais.', c:'Ver ofertas', l:'#ofertas', img:'carolina-herrera-212-heroes-forever-young-eau-de-toilette-90ml'},
-  {k:'Novidades', t:'Chegaram à <em>MontNoir</em>', p:'Bad Boy Cobalt Électrique, MYSLF Le Parfum, Libre e outros lançamentos.', c:'Ver novidades', l:'#novidades', img:'carolina-herrera-bad-boy-cobalt-eau-de-parfum-electrique-100ml'},
-  {k:'Para ela', t:'Fragrâncias que <em>marcam presença</em>', p:'Sì Intense, Very Good Girl, La Vie Est Belle e Joy Intense.', c:'Ver femininos', l:'#femininos', img:'giorgio-armani-si-intense-feminino-eau-de-parfum-100ml'}
- ];
- return `<section class="hero" aria-roledescription="carrossel" aria-label="Destaques">
-  <div class="slides" id="slides">${slides.map((s,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} de ${slides.length}">
-   <div class="tx"><span class="k">${s.k}</span>${i?`<h2>${s.t}</h2>`:`<h1>${s.t}</h1>`}<p>${s.p}</p><div><a class="btn light" href="${s.l}">${s.c}</a></div></div>
-   <div class="pic"><img src="${PIC(s.img)}" alt="" width="640" height="640" ${i?'loading="lazy"':'fetchpriority="high"'}></div></div>`).join('')}</div>
-  <div class="hctl"><button id="hp" aria-label="Destaque anterior">${icon.l}</button><button id="hn" aria-label="Próximo destaque">${icon.r}</button>
-   <div class="dots">${slides.map((s,i)=>`<button data-dot="${i}" aria-label="Ir para destaque ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>
+ const HIMG = n => THEME ? ASSET+n+'.webp' : 'img/'+n+'.webp';
+ const HB=['giorgio-armani','yves-saint-laurent','versace','carolina-herrera','dior','lancome','paco-rabanne','montblanc'];
+ return `<section class="hero" aria-label="Destaque">
+  <picture class="hbg"><source media="(max-width:760px)" srcset="${HIMG('hero-mob')}"><img src="${HIMG('hero-desk')}" alt="Frascos de Sì Intense, Libre, Crystal Noir e MYSLF" width="2400" height="1100" fetchpriority="high"></picture>
+  <div class="htx wrap"><span class="k">MontNoir Perfumaria</span>
+   <h1>A assinatura que <em>fica no ar</em></h1>
+   <p>Fragrâncias das grandes maisons, escolhidas para quem gosta de ser lembrado.</p>
+   <div class="hbt"><a class="btn" href="#ofertas">Ver ofertas</a><a class="btn ghost" href="#novidades">Novidades</a></div></div>
+  <div class="hbr"><div class="wrap"><ul>${HB.map(b=>`<li>${logo(b,22,'')}</li>`).join('')}</ul></div></div>
  </section>
  <section class="ben"><ul class="wrap">
   <li>${icon.truck}<span><b>Entregamos em todo o Brasil</b>Frete calculado no checkout</span></li>
@@ -343,21 +341,6 @@ function wire(){
   p.onclick=()=>t.scrollBy({left:-t.clientWidth*.9,behavior:'smooth'});n.onclick=()=>t.scrollBy({left:t.clientWidth*.9,behavior:'smooth'});
   t.addEventListener('scroll',up,{passive:true});up();
  });
- // hero
- const sl=$('#slides');
- if(sl){
-  const dots=[...document.querySelectorAll('[data-dot]')],N=dots.length;let cur=0,timer;
-  const go=i=>{cur=(i+N)%N;sl.scrollTo({left:sl.clientWidth*cur,behavior:'smooth'})};
-  const mark=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);cur=i;dots.forEach((d,k)=>d.toggleAttribute('aria-current',k===i));sl.children[i]?.classList.add('vis')};
-  sl.addEventListener('scroll',()=>{clearTimeout(sl._t);sl._t=setTimeout(mark,80)},{passive:true});
-  $('#hp').onclick=()=>{stop();go(cur-1)};$('#hn').onclick=()=>{stop();go(cur+1)};
-  dots.forEach((d,i)=>d.onclick=()=>{stop();go(i)});
-  sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stop=()=>clearInterval(timer);
-  if(!reduce){timer=setInterval(()=>{if(!document.hidden&&!sl.matches(':hover'))go(cur+1)},7000);sl.addEventListener('pointerdown',stop,{once:true})}
-  mark();
- }
  // zoom na foto do produto
  const z=$('#zoom');
  if(z){
