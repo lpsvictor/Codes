@@ -109,7 +109,7 @@ function home(){
   <li>${icon.lock}<span><b>Pagamento seguro</b>Checkout protegido da Shopify</span></li>
   <li>${icon.chat}<span><b>Atendimento pelo WhatsApp</b>(73) 99980-7347</span></li>
  </ul></section>
- <section class="sec wrap rv"><div class="club"><span class="mt" aria-hidden="true"></span><div><h2>Ganhe <em>10% off</em> na primeira compra</h2><p>Crie sua conta no Clube MontNoir e receba seu cupom por e-mail e WhatsApp.</p></div><button class="btn" data-sign>Quero meu cupom</button></div></section>
+ <section class="sec wrap rv"><div class="club"><span class="mt" aria-hidden="true"></span><div><h2>Ganhe <em>${window.MN_WELCOME_PCT||5}% off</em> na primeira compra</h2><p>Crie sua conta no Clube MontNoir e receba seu cupom por e-mail e WhatsApp.</p></div><button class="btn" data-sign>Quero meu cupom</button></div></section>
  ${rail('Ofertas especiais', `Descontos de até ${MAXOFF}% sobre o preço de tabela`, deals, '#ofertas')}
  <section class="sec wrap rv"><div class="tiles">
   <a class="tile" href="#femininos"><div class="tt"><h3>Femininos</h3><p>${fem.length} fragrâncias · a partir de ${minPrice(fem)}</p><span class="more">Explorar</span></div><img src="${PIC('perfume-yves-saint-laurent-libre-feminino-eau-de-parfum-100ml')}" alt="" width="640" height="640" loading="lazy"></a>
@@ -407,8 +407,20 @@ $('#cupCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cupC
 $('#okGo').onclick=()=>$('#signD').close();
 document.querySelector('.sgx').onclick=()=>$('#signD').close();
 $('#signD').addEventListener('click',e=>{if(e.target.id==='signD')$('#signD').close()});
-$('#accB').onclick=openSign;
+$('#accB').onclick=()=>{if(window.MN_LOGGED)location.href=(window.Shopify?.routes?.root||'/')+'account';else openSign()};
 accUI();
+// pop-up do Clube: aparece após 30 s de navegação somados na sessão, uma vez por sessão, e some por 3 dias se a pessoa fechar
+(function(){
+ const PCT=window.MN_WELCOME_PCT||5, member=user||window.MN_CUSTOMER_CLUB;
+ document.querySelectorAll('[data-pct]').forEach(e=>e.textContent=PCT+'% off');
+ if(member) return;
+ let t0,shown,dis=0;try{t0=+sessionStorage.getItem('mn-t0')||Date.now();sessionStorage.setItem('mn-t0',t0);shown=sessionStorage.getItem('mn-pop');dis=+localStorage.getItem('mn-pop-off')||0}catch(e){t0=Date.now()}
+ if(shown||Date.now()-dis<3*864e5) return;
+ const fire=()=>{if(user||document.querySelector('.drawer.on')||$('#signD').open||$('#lb').open)return setTimeout(fire,5000);
+  try{sessionStorage.setItem('mn-pop','1')}catch(e){}$('#signD').classList.add('pop');openSign()};
+ setTimeout(fire,Math.max(0,30000-(Date.now()-t0)));
+ $('#signD').addEventListener('close',()=>{if(!user)try{localStorage.setItem('mn-pop-off',Date.now())}catch(e){}});
+})();
 // no tema: some com os avisos de prévia e mostra o resultado do cadastro após o envio do formulário
 if(THEME){document.querySelectorAll('.demo').forEach(e=>e.remove());
  const code=(window.MN_COUPON||'').trim();

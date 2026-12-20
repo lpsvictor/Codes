@@ -339,6 +339,14 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .cup .btn{flex:none;min-height:42px;padding:0 18px}
 .demo{font-size:12px;background:var(--card);border-radius:12px;padding:10px 12px;color:var(--muted)}
 #signOk p{margin:6px 0}
+.lock{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px dashed var(--gold);border-radius:16px;padding:12px 16px;margin-bottom:20px;background:#fff}
+.lock svg{color:var(--gold)}
+.lock b{display:block;font:500 20px/1.1 var(--disp);color:var(--ink)}
+.lock div>span{display:block;font-size:13px;color:var(--muted)}
+.lock b span{font:inherit;color:inherit}
+.x{border-radius:50%}
+.lock .lk{font:500 18px var(--disp);letter-spacing:.1em;color:#cfc6ba;filter:blur(1.5px)}
+#signD.pop .sg-art h2::before{content:"Seu cupom está esperando";display:block;font:400 12px/1.4 var(--font);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 .club{background:var(--card);border-radius:28px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:28px 36px}
 .club .mt{width:84px;background:var(--ink)}
 .club h2{font-size:clamp(26px,3vw,36px)}
