@@ -1,5 +1,5 @@
 {%- comment -%} Tema MontNoir: estilos, código e imagens vêm de github.com/lpsvictor/codes (pasta montnoir-tema) via jsDelivr. Para atualizar, troque o commit em mn_base. {%- endcomment -%}
-{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@b061c5540667daa938e10eaec7bc4559c132924f/montnoir-tema/' -%}
+{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@cb6b67ecb2a8e6e52ca82eb44659769a6abe349b/montnoir-tema/' -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
