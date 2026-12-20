@@ -1,5 +1,5 @@
 {%- comment -%} Tema MontNoir: estilos, código e imagens vêm de github.com/lpsvictor/codes (pasta montnoir-tema) via jsDelivr. Para atualizar, troque o commit em mn_base. {%- endcomment -%}
-{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@978bf2fd674b4e2857ae92cbb60cfed87b9c6da1/montnoir-tema/' -%}
+{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@5c0d481ab24e44d8c9d275d85b625e8f43629305/montnoir-tema/' -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -89,10 +89,11 @@
 </div>
 <dialog id="signD" aria-labelledby="signT">
  <div class="sg">
-  <div class="sg-art"><span class="mt" aria-hidden="true"></span><p class="k">Clube MontNoir</p><h2 id="signT">Ganhe <em>10% off</em> na primeira compra</h2><p>Crie sua conta e receba seu cupom de boas-vindas, além de lançamentos e ofertas exclusivas.</p></div>
+  <div class="sg-art"><span class="mt" aria-hidden="true"></span><p class="k">Clube MontNoir</p><h2 id="signT">Ganhe <em data-pct>5% off</em> na primeira compra</h2><p>Crie sua conta e receba seu cupom de boas-vindas, além de lançamentos e ofertas exclusivas.</p></div>
   <div class="sg-f">
    <button class="x sgx" aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
    <form id="signF" novalidate>
+    <div class="lock" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Cupom de <span data-pct>5% off</span></b><span>Crie sua conta para liberar</span></div><span class="lk">• • • • •</span></div>
     <h3>Criar conta</h3>
     <label class="fld"><span>Nome</span><input id="sName" autocomplete="given-name" required></label>
     <label class="fld"><span>E-mail</span><input id="sEmail" type="email" autocomplete="email" required></label>
@@ -106,8 +107,8 @@
    <div id="signOk" hidden>
     <h3>Bem-vinda(o), <span id="okName"></span>!</h3>
     <p>Seu cupom de boas-vindas:</p>
-    <div class="cup"><b id="cupCode">BEMVINDO10</b><button class="btn ghost" id="cupCopy">Copiar</button></div>
-    <p class="lgpd">Use no checkout. Na loja final, cada pessoa recebe um código único, válido para a primeira compra, enviado também por e-mail e WhatsApp.</p>
+    <div class="cup"><b id="cupCode">BEMVINDO5</b><button class="btn ghost" id="cupCopy">Copiar</button></div>
+    <p class="lgpd">Use no checkout. Válido na primeira compra, uma vez por cliente. Também enviamos para o seu e-mail.</p>
         <a class="btn" href="/#perfumes" id="okGo" style="width:100%">Usar meu cupom agora</a>
    </div>
   </div>
@@ -129,7 +130,7 @@ window.MN_RAW=[
 {%- endpaginate -%}
 ];
 </script>
-<script>window.MN_ASSET={{ mn_base | json }};window.MN_TEMPLATE={{ template.name | json }};window.MN_COUPON="";</script>
+<script>window.MN_ASSET={{ mn_base | json }};window.MN_TEMPLATE={{ template.name | json }};window.MN_COUPON="BEMVINDO5";window.MN_WELCOME_PCT=5;window.MN_LOGGED={% if customer %}true{% else %}false{% endif %};window.MN_CUSTOMER_CLUB={% if customer and customer.tags contains 'clube' %}true{% else %}false{% endif %};</script>
 <script src="{{ mn_base }}mn-overrides.js"></script>
 <script src="{{ mn_base }}mn-app.js"></script>
 </body>
