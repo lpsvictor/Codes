@@ -380,7 +380,7 @@ function wire(){
  if(nf) nf.onsubmit=e=>{e.preventDefault();const m=$('#nMsg'),em=$('#nEmail').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent='Digite um e-mail válido.';return}
   if(!$('#nOk').checked){m.textContent='Marque o consentimento para continuar.';return}
-  if(THEME){const f=document.getElementById('mnNews');f.querySelector('[name="contact[email]"]').value=em;try{sessionStorage.setItem('mn-posted','news')}catch(e){}f.submit();return}
+  if(THEME){const f=document.getElementById('mnNews');f.querySelector('[name="contact[email]"]').value=em;try{sessionStorage.setItem('mn-posted','news')}catch(e){}(f.requestSubmit?f.requestSubmit():f.submit());return}
   m.textContent='Prévia: nada foi enviado. No site final este e-mail entra na lista de clientes da Shopify, com o consentimento registrado.';nf.reset()};
 }
 
@@ -404,7 +404,7 @@ $('#signF').onsubmit=e=>{e.preventDefault();const err=$('#sErr');
   set('contact[email]',email);set('contact[first_name]',name);set('contact[phone]',user.phone);
   set('contact[tags]',['clube',user.okEmail?'aceita-email':'',user.okWa?'aceita-whatsapp':''].filter(Boolean).join(','));
   set('contact[accepts_marketing]',user.okEmail?'true':'false');
-  try{sessionStorage.setItem('mn-posted','club');sessionStorage.setItem('mn-pending',name.split(' ')[0])}catch(e){}user=null;f.submit();return}
+  try{sessionStorage.setItem('mn-posted','club');sessionStorage.setItem('mn-pending',name.split(' ')[0])}catch(e){}user=null;(f.requestSubmit?f.requestSubmit():f.submit());return}
  store.set('mn-user',user);accUI();$('#signF').hidden=true;$('#signOk').hidden=false;$('#okName').textContent=name.split(' ')[0];e.target.reset()};
 $('#cupCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cupCode').textContent);$('#cupCopy').textContent='Copiado ✓'}catch(e){$('#cupCopy').textContent='Selecione e copie'}};
 $('#okGo').onclick=()=>$('#signD').close();
