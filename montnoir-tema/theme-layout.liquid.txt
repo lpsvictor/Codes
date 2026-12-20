@@ -1,5 +1,5 @@
 {%- comment -%} Tema MontNoir: estilos, código e imagens vêm de github.com/lpsvictor/codes (pasta montnoir-tema) via jsDelivr. Para atualizar, troque o commit em mn_base. {%- endcomment -%}
-{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@fe52a4c73497e7333034bf1f2a7ff4ebcbad5c08/montnoir-tema/' -%}
+{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@8b8d21f60c305fb76b18d986d9b3a1a8691e4bfe/montnoir-tema/' -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -130,7 +130,7 @@ window.MN_RAW=[
 {%- endpaginate -%}
 ];
 </script>
-<script>window.MN_ASSET={{ mn_base | json }};window.MN_TEMPLATE={{ template.name | json }};window.MN_COUPON="BEMVINDO5";window.MN_WELCOME_PCT=5;window.MN_LOGGED={% if customer %}true{% else %}false{% endif %};window.MN_CUSTOMER_CLUB={% if customer and customer.tags contains 'clube' %}true{% else %}false{% endif %};window.MN_CUSTOMER_NAME={% if customer %}{{ customer.first_name | json }}{% else %}""{% endif %};</script>
+<script>window.MN_ASSET={{ mn_base | json }};window.MN_TEMPLATE={{ template.name | json }};window.MN_COUPON="BEMVINDO5";window.MN_WELCOME_PCT=5;window.MN_LOGGED={% if customer %}true{% else %}false{% endif %};window.MN_CUSTOMER_CLUB={% if customer and customer.tags contains 'clube' %}true{% else %}false{% endif %};window.MN_CUSTOMER_NAME={% if customer %}{{ customer.first_name | json }}{% else %}""{% endif %};window.MN_CUSTOMER={% if customer %}{"name":{{ customer.first_name | json }},"full":{{ customer.name | json }},"email":{{ customer.email | json }}}{% else %}null{% endif %};window.MN_ACCOUNT={"orders":"https://shopify.com/{{ shop.id }}/account/orders?locale=pt-BR","profile":"https://shopify.com/{{ shop.id }}/account/profile?locale=pt-BR","logout":{{ routes.account_logout_url | json }}};</script>
 <script src="{{ mn_base }}mn-overrides.js"></script>
 <script src="{{ mn_base }}mn-app.js"></script>
 </body>
