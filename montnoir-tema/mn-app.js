@@ -395,7 +395,7 @@ function adopt(vis,srcId){const src=document.getElementById(srcId);if(!THEME||!v
 // quem a Shopify confirmou (cliente logado com a tag clube, ou volta do formulário com customer_posted=true)
 if(THEME){try{localStorage.removeItem('mn-user')}catch(e){}}
 let user = THEME ? (window.MN_CUSTOMER_CLUB ? {name:window.MN_CUSTOMER_NAME||'Cliente'} : store.get('mn-club', null)) : store.get('mn-user', null);
-function accUI(){const n=$('#accN');n.textContent=user?user.name.trim()[0].toUpperCase():'';$('#accB').setAttribute('aria-label',user?`Sua conta, ${user.name}`:'Entrar ou criar conta')}
+function accUI(){const n=$('#accN'),who=(THEME&&window.MN_CUSTOMER)?{name:window.MN_CUSTOMER.full||window.MN_CUSTOMER.email||'?'}:user;n.textContent=who?who.name.trim()[0].toUpperCase():'';$('#accB').setAttribute('aria-label',who?`Sua conta, ${who.name}`:'Entrar ou criar conta')}
 function openSign(){const ok=!!user;$('#signF').hidden=ok;$('#signOk').hidden=!ok;if(ok){$('#okName').textContent=user.name.split(' ')[0]}$('#signD').showModal()}
 const phoneFmt=v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.length<3?d:d.length<8?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`};
 $('#sPhone').addEventListener('input',e=>{e.target.value=phoneFmt(e.target.value)});
@@ -417,7 +417,24 @@ $('#cupCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cupC
 $('#okGo').onclick=()=>$('#signD').close();
 document.querySelector('.sgx').onclick=()=>$('#signD').close();
 $('#signD').addEventListener('click',e=>{if(e.target.id==='signD')$('#signD').close()});
-$('#accB').onclick=()=>{if(window.MN_LOGGED)location.href=(window.Shopify?.routes?.root||'/')+'account';else openSign()};
+// cartão da conta: cliente logado (tema) ou cadastrado na prévia vê "Olá, nome", e-mail, Pedidos e Perfil
+function accCard(){let p=$('#accP');
+ if(!p){const me=THEME?window.MN_CUSTOMER:{full:user.name,email:user.email},U=window.MN_ACCOUNT||{},esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  p=document.createElement('div');p.id='accP';p.setAttribute('role','dialog');p.setAttribute('aria-label','Sua conta');
+  p.innerHTML=`<button class="x" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3>Olá, ${esc(me.full||me.name||'cliente')}</h3><p class="em">${esc(me.email)}</p>
+  <div class="bt"><a href="${esc(U.orders||'#')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M4 11h16"/></svg>Pedidos</a>
+  <a href="${esc(U.profile||'#')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/></svg>Perfil</a></div>
+  ${U.logout?`<a class="out" href="${esc(U.logout)}">Sair da conta</a>`:''}`;
+  document.body.appendChild(p);
+  p.querySelector('.x').onclick=()=>p.classList.remove('on');
+  if(!THEME)p.querySelectorAll('.bt a,.out').forEach(x=>x.onclick=e=>{e.preventDefault();toast('Prévia: no site, abre a página da conta na Shopify.')});
+  document.addEventListener('click',e=>{if(p.classList.contains('on')&&!p.contains(e.target)&&!$('#accB').contains(e.target))p.classList.remove('on')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')p.classList.remove('on')});
+  addEventListener('resize',()=>p.classList.remove('on'))}
+ const r=$('#accB').getBoundingClientRect();p.style.top=(r.bottom+12)+'px';const rt=Math.max(12,innerWidth-r.right-12);p.style.right=(innerWidth-rt-p.offsetWidth<12?12:rt)+'px';
+ p.classList.toggle('on')}
+$('#accB').onclick=()=>{if(THEME?window.MN_CUSTOMER:user)accCard();else openSign()};
 accUI();
 // pop-up do Clube: aparece após 30 s de navegação somados na sessão, uma vez por sessão, e some por 3 dias se a pessoa fechar
 (function(){
