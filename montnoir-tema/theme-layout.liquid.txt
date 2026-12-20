@@ -1,5 +1,5 @@
 {%- comment -%} Tema MontNoir: estilos, código e imagens vêm de github.com/lpsvictor/codes (pasta montnoir-tema) via jsDelivr. Para atualizar, troque o commit em mn_base. {%- endcomment -%}
-{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@5c0d481ab24e44d8c9d275d85b625e8f43629305/montnoir-tema/' -%}
+{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@b061c5540667daa938e10eaec7bc4559c132924f/montnoir-tema/' -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -130,7 +130,7 @@ window.MN_RAW=[
 {%- endpaginate -%}
 ];
 </script>
-<script>window.MN_ASSET={{ mn_base | json }};window.MN_TEMPLATE={{ template.name | json }};window.MN_COUPON="BEMVINDO5";window.MN_WELCOME_PCT=5;window.MN_LOGGED={% if customer %}true{% else %}false{% endif %};window.MN_CUSTOMER_CLUB={% if customer and customer.tags contains 'clube' %}true{% else %}false{% endif %};</script>
+<script>window.MN_ASSET={{ mn_base | json }};window.MN_TEMPLATE={{ template.name | json }};window.MN_COUPON="BEMVINDO5";window.MN_WELCOME_PCT=5;window.MN_LOGGED={% if customer %}true{% else %}false{% endif %};window.MN_CUSTOMER_CLUB={% if customer and customer.tags contains 'clube' %}true{% else %}false{% endif %};window.MN_CUSTOMER_NAME={% if customer %}{{ customer.first_name | json }}{% else %}""{% endif %};</script>
 <script src="{{ mn_base }}mn-overrides.js"></script>
 <script src="{{ mn_base }}mn-app.js"></script>
 </body>
