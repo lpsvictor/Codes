@@ -385,7 +385,10 @@ function wire(){
 }
 
 /* ---------- conta e cupom (prévia) ---------- */
-let user = store.get('mn-user', null);
+// prévia: guarda o cadastro de demonstração no navegador. No tema: nenhum dado pessoal fica no navegador; só conta como membro
+// quem a Shopify confirmou (cliente logado com a tag clube, ou volta do formulário com customer_posted=true)
+if(THEME){try{localStorage.removeItem('mn-user')}catch(e){}}
+let user = THEME ? (window.MN_CUSTOMER_CLUB ? {name:window.MN_CUSTOMER_NAME||'Cliente'} : store.get('mn-club', null)) : store.get('mn-user', null);
 function accUI(){const n=$('#accN');n.textContent=user?user.name.trim()[0].toUpperCase():'';$('#accB').setAttribute('aria-label',user?`Sua conta, ${user.name}`:'Entrar ou criar conta')}
 function openSign(){const ok=!!user;$('#signF').hidden=ok;$('#signOk').hidden=!ok;if(ok){$('#okName').textContent=user.name.split(' ')[0]}$('#signD').showModal()}
 const phoneFmt=v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.length<3?d:d.length<8?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`};
@@ -401,7 +404,7 @@ $('#signF').onsubmit=e=>{e.preventDefault();const err=$('#sErr');
   set('contact[email]',email);set('contact[first_name]',name);set('contact[phone]',user.phone);
   set('contact[tags]',['clube',user.okEmail?'aceita-email':'',user.okWa?'aceita-whatsapp':''].filter(Boolean).join(','));
   set('contact[accepts_marketing]',user.okEmail?'true':'false');
-  store.set('mn-user',user);try{sessionStorage.setItem('mn-posted','club')}catch(e){}f.submit();return}
+  try{sessionStorage.setItem('mn-posted','club');sessionStorage.setItem('mn-pending',name.split(' ')[0])}catch(e){}user=null;f.submit();return}
  store.set('mn-user',user);accUI();$('#signF').hidden=true;$('#signOk').hidden=false;$('#okName').textContent=name.split(' ')[0];e.target.reset()};
 $('#cupCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cupCode').textContent);$('#cupCopy').textContent='Copiado ✓'}catch(e){$('#cupCopy').textContent='Selecione e copie'}};
 $('#okGo').onclick=()=>$('#signD').close();
@@ -426,7 +429,7 @@ if(THEME){document.querySelectorAll('.demo').forEach(e=>e.remove());
  const code=(window.MN_COUPON||'').trim();
  if(code){$('#cupCode').textContent=code}else{$('.cup')?.remove();const p=document.querySelector('#signOk .lgpd');if(p)p.textContent='Seu cupom de boas-vindas será enviado para o seu e-mail.'}
  let posted='';try{posted=sessionStorage.getItem('mn-posted')||'';sessionStorage.removeItem('mn-posted')}catch(e){}
- if(/customer_posted=true/.test(location.search)){if(posted==='club'&&user){openSign()}else{setTimeout(()=>toast('Cadastro feito! Você vai receber nossas novidades.'),400)}}
+ if(/customer_posted=true/.test(location.search)){if(posted==='club'){let nm='';try{nm=sessionStorage.getItem('mn-pending')||'';sessionStorage.removeItem('mn-pending')}catch(e){}user={name:nm||'Cliente'};store.set('mn-club',user);accUI();openSign()}else{setTimeout(()=>toast('Cadastro feito! Você vai receber nossas novidades.'),400)}}
  const lg=document.createElement('p');lg.className='lgpd';lg.innerHTML='Já tem conta? <a href="/account/login">Entrar</a>';$('#signF').appendChild(lg);
 }
 
