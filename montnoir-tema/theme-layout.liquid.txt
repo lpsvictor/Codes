@@ -1,0 +1,136 @@
+{%- comment -%} Tema MontNoir: estilos, código e imagens vêm de github.com/lpsvictor/codes (pasta montnoir-tema) via jsDelivr. Para atualizar, troque o commit em mn_base. {%- endcomment -%}
+{%- assign mn_base = 'https://cdn.jsdelivr.net/gh/lpsvictor/codes@978bf2fd674b4e2857ae92cbb60cfed87b9c6da1/montnoir-tema/' -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+{%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if settings.favicon != blank %}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ mn_base }}mn.css">
+{{ content_for_header }}
+</head>
+<body>
+<div class="ann" role="region" aria-label="Avisos"><div class="wrap"><span id="ann">Entregamos em todo o Brasil</span></div></div>
+<header class="hd" id="hd">
+ <div class="wrap row">
+  <button class="ic menu-b" id="menuB" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="logo" href="/" aria-label="MontNoir, página inicial"><b>MONTNOIR</b></a>
+  <form class="srch" id="srch" role="search" autocomplete="off">
+   <label class="sr" for="q">Buscar perfumes</label>
+   <input id="q" type="search" placeholder="Buscar por perfume ou marca" aria-autocomplete="list" aria-controls="sug" aria-expanded="false">
+   <button class="go" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+   <div class="sug" id="sug" role="listbox"></div>
+  </form>
+  <div class="icons">
+   <button class="ic" id="accB" aria-label="Entrar ou criar conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="n" id="accN"></span></button>
+   <a class="ic" href="/#favoritos" aria-label="Favoritos" id="favB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="favN"></span></a>
+   <button class="ic" aria-label="Abrir carrinho" id="cartB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN"></span></button>
+  </div>
+ </div>
+ <nav class="nav" aria-label="Categorias"><div class="wrap"><ul id="navL">
+  <li><a href="/#perfumes">Todos os perfumes</a></li>
+  <li><a href="/#femininos">Femininos</a></li>
+  <li><a href="/#masculinos">Masculinos</a></li>
+  <li><a href="/#novidades">Novidades</a></li>
+  <li><a href="/#marcas">Marcas</a></li>
+  <li><a href="/#ofertas" class="hot">Ofertas</a></li>
+ </ul></div></nav>
+</header>
+
+<main id="app" tabindex="-1">{{ content_for_layout }}</main>
+
+<footer class="ft">
+ <div class="wrap cols">
+  <div class="brand"><span class="mt fmt" aria-hidden="true"></span><a class="logo" href="/"><b style="color:#fff">MONTNOIR</b></a><p>Perfumes importados das grandes maisons, entregues em todo o Brasil.</p></div>
+  <div><h3>Loja</h3><ul><li><a href="/#femininos">Femininos</a></li><li><a href="/#masculinos">Masculinos</a></li><li><a href="/#ofertas">Ofertas</a></li><li><a href="/#marcas">Marcas</a></li><li><a href="/#favoritos">Favoritos</a></li></ul></div>
+  <div><h3>Ajuda</h3><ul>
+   <li><a href="/policies/shipping-policy" >Política de frete</a></li>
+   <li><a href="/policies/refund-policy" >Trocas e reembolso</a></li>
+   <li><a href="/policies/privacy-policy" >Privacidade</a></li>
+   <li><a href="/policies/terms-of-service" >Termos de serviço</a></li>
+   <li><a href="/pages/contact" >Contato</a></li></ul></div>
+  <div><h3>Atendimento</h3><ul>
+   <li>Telefone e WhatsApp: (73) 99980-7347</li>
+   <li>moontnoir@gmail.com</li>
+   <li>Rua Q, 122, Antares<br>Eunápolis, BA</li>
+   </ul></div>
+ </div>
+ <div class="wrap bot"><span>© {{ "now" | date: "%Y" }} {{ shop.name }}</span><span>Perfumaria importada · Eunápolis, BA</span></div>
+</footer>
+
+<div class="drawer" id="cartD" aria-hidden="true">
+ <div class="sh" data-close></div>
+ <aside class="pn" role="dialog" aria-modal="true" aria-labelledby="cartT">
+  <div class="pn-h"><h2 id="cartT">Seu carrinho</h2><button class="x" data-close aria-label="Fechar carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pn-b" id="cartBody"></div>
+  <div class="pn-f" id="cartFoot"></div>
+ </aside>
+</div>
+<div class="drawer left" id="menuD" aria-hidden="true">
+ <div class="sh" data-close></div>
+ <aside class="pn" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="pn-h"><a class="logo" href="/"><b style="font-size:17px">MONTNOIR</b></a><button class="x" data-close aria-label="Fechar menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="pn-b mnav" id="mnav"></nav>
+ </aside>
+</div>
+<div class="drawer left" id="filtD" aria-hidden="true">
+ <div class="sh" data-close></div>
+ <aside class="pn" role="dialog" aria-modal="true" aria-labelledby="filtT">
+  <div class="pn-h"><h2 id="filtT">Filtrar</h2><button class="x" data-close aria-label="Fechar filtros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pn-b" id="filtBody"></div>
+  <div class="pn-f"><button class="btn" data-close id="filtApply">Ver resultados</button></div>
+ </aside>
+</div>
+<dialog id="signD" aria-labelledby="signT">
+ <div class="sg">
+  <div class="sg-art"><span class="mt" aria-hidden="true"></span><p class="k">Clube MontNoir</p><h2 id="signT">Ganhe <em>10% off</em> na primeira compra</h2><p>Crie sua conta e receba seu cupom de boas-vindas, além de lançamentos e ofertas exclusivas.</p></div>
+  <div class="sg-f">
+   <button class="x sgx" aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+   <form id="signF" novalidate>
+    <h3>Criar conta</h3>
+    <label class="fld"><span>Nome</span><input id="sName" autocomplete="given-name" required></label>
+    <label class="fld"><span>E-mail</span><input id="sEmail" type="email" autocomplete="email" required></label>
+    <label class="fld"><span>WhatsApp</span><input id="sPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(73) 99999-9999" required></label>
+    <label class="chk"><input id="sOkEmail" type="checkbox"> Quero receber ofertas e cupons por e-mail.</label>
+    <label class="chk"><input id="sOkWa" type="checkbox"> Quero receber ofertas e cupons pelo WhatsApp.</label>
+    <p class="lgpd">Você pode cancelar quando quiser. Seus dados são usados só para ofertas da MontNoir, conforme a <a href="/policies/privacy-policy" target="_blank" rel="noopener">política de privacidade</a>.</p>
+    <div class="err" id="sErr" role="alert"></div>
+    <button class="btn" style="width:100%">Criar conta e ganhar cupom</button>
+   </form>
+   <div id="signOk" hidden>
+    <h3>Bem-vinda(o), <span id="okName"></span>!</h3>
+    <p>Seu cupom de boas-vindas:</p>
+    <div class="cup"><b id="cupCode">BEMVINDO10</b><button class="btn ghost" id="cupCopy">Copiar</button></div>
+    <p class="lgpd">Use no checkout. Na loja final, cada pessoa recebe um código único, válido para a primeira compra, enviado também por e-mail e WhatsApp.</p>
+        <a class="btn" href="/#perfumes" id="okGo" style="width:100%">Usar meu cupom agora</a>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="lb" aria-label="Foto ampliada"><button class="x lbx" aria-label="Fechar foto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img id="lbImg" alt=""></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div hidden aria-hidden="true">
+{%- form 'customer', id: 'mnNews' -%}<input type="hidden" name="contact[tags]" value="newsletter"><input type="hidden" name="contact[email]">{%- endform -%}
+{%- form 'customer', id: 'mnClub' -%}<input type="hidden" name="contact[email]"><input type="hidden" name="contact[first_name]"><input type="hidden" name="contact[phone]"><input type="hidden" name="contact[tags]"><input type="hidden" name="contact[accepts_marketing]">{%- endform -%}
+</div>
+<script>
+window.MN_RAW=[
+{%- paginate collections.all.products by 250 -%}
+{%- for p in collections.all.products -%}
+{%- assign v = p.selected_or_first_available_variant -%}
+{"h":{{ p.handle | json }},"t":{{ p.title | json }},"vendor":{{ p.vendor | json }},"d":{{ p.description | replace: '<br>', ' ¶ ' | replace: '</p>', ' ¶ ' | strip_html | json }},"src":{% if p.featured_image %}{{ p.featured_image | image_url: width: 900 | json }}{% else %}""{% endif %},"price":{{ v.price | default: 0 }},"compare":{{ v.compare_at_price | default: 0 }},"var":{{ v.id | default: 0 }},"avail":{{ v.available | default: false }},"created":{{ p.created_at | date: '%Y-%m-%d' | json }}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+{%- endpaginate -%}
+];
+</script>
+<script>window.MN_ASSET={{ mn_base | json }};window.MN_TEMPLATE={{ template.name | json }};window.MN_COUPON="";</script>
+<script src="{{ mn_base }}mn-overrides.js"></script>
+<script src="{{ mn_base }}mn-app.js"></script>
+</body>
+</html>
